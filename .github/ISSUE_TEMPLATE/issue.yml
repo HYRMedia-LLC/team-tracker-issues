@@ -52,7 +52,7 @@ body:
     attributes:
       label: App, browser, or device information
       description: Include the app version, operating system, browser, and device when they apply.
-      placeholder: Example: iOS 26.1 on iPhone 17, app version 1.2.0
+      placeholder: "Example: iOS 26.1 on iPhone 17, app version 1.2.0"
     validations:
       required: true
   - type: textarea
