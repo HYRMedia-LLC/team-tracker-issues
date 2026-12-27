@@ -1,0 +1,25 @@
+name: PR Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  yaml:
+    name: PR Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # GitHub ignores an issue form that is not valid YAML and gives no alert.
+      - name: Parse the issue forms and workflows
+        run: |
+          ruby -ryaml -e 'ARGV.each { |file| YAML.load_file(file); puts "ok #{file}" }' .github/ISSUE_TEMPLATE/*.yml .github/workflows/*.yml
